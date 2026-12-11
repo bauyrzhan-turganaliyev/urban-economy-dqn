@@ -1,0 +1,54 @@
+{
+  "scope": "AI-assisted synthetic toy benchmark; no real-world or manuscript claims",
+  "training_episodes_per_seed": 4000,
+  "test_episodes_per_seed": 100,
+  "independent_seeds": 5,
+  "episode_steps": 36,
+  "mean_cumulative_reward_rl": 26.908433326871638,
+  "mean_cumulative_reward_rule_based": 24.94217146753882,
+  "relative_reward_change_percent": 7.8832825838432985,
+  "mean_unemployment_rl": 0.17104927096299571,
+  "mean_unemployment_rule_based": 0.1710684304686127,
+  "paired_comparison_by_seed": [
+    {
+      "training_seed": 13,
+      "evaluation_seed": 100013,
+      "mean_reward_rl": 26.718831321430144,
+      "mean_reward_baseline": 24.951952946487587,
+      "mean_unemployment_rl": 0.16739335659840748,
+      "mean_unemployment_baseline": 0.1706047859483371
+    },
+    {
+      "training_seed": 37,
+      "evaluation_seed": 100037,
+      "mean_reward_rl": 28.035660844734636,
+      "mean_reward_baseline": 25.086320151491563,
+      "mean_unemployment_rl": 0.16261547701929563,
+      "mean_unemployment_baseline": 0.16847973494107765
+    },
+    {
+      "training_seed": 71,
+      "evaluation_seed": 100071,
+      "mean_reward_rl": 26.89830981915471,
+      "mean_reward_baseline": 24.92821313826561,
+      "mean_unemployment_rl": 0.17824321497535617,
+      "mean_unemployment_baseline": 0.17112794232106643
+    },
+    {
+      "training_seed": 109,
+      "evaluation_seed": 100109,
+      "mean_reward_rl": 26.897772003864024,
+      "mean_reward_baseline": 24.94214489933048,
+      "mean_unemployment_rl": 0.16768768275297533,
+      "mean_unemployment_baseline": 0.17031277703910977
+    },
+    {
+      "training_seed": 151,
+      "evaluation_seed": 100151,
+      "mean_reward_rl": 25.991592645174673,
+      "mean_reward_baseline": 24.80222620211886,
+      "mean_unemployment_rl": 0.17930662346894402,
+      "mean_unemployment_baseline": 0.17481691209347244
+    }
+  ]
+}

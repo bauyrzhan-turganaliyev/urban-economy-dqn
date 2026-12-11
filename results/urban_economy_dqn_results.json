@@ -1,0 +1,55 @@
+{
+  "scope": "AI-assisted synthetic benchmark, not empirical or manuscript results",
+  "algorithm": "DQN, NumPy MLP (4-32-32-4), replay buffer, target network, Huber loss and Adam",
+  "training_episodes_per_seed": 800,
+  "test_episodes_per_seed": 100,
+  "n_seeds": 5,
+  "episode_steps": 36,
+  "mean_reward_dqn": 29.98132426632416,
+  "mean_reward_baseline": 24.851565778922545,
+  "std_seed_means_dqn": 1.1468220127213453,
+  "std_seed_means_baseline": 0.22634799829547197,
+  "relative_reward_change_percent": 20.64159068702358,
+  "results_by_seed": [
+    {
+      "seed": 13,
+      "evaluation_seed": 200013,
+      "mean_reward_dqn": 29.956137722745247,
+      "mean_reward_baseline": 25.13857230921117,
+      "mean_unemployment_dqn": 0.12189179731706251,
+      "mean_unemployment_baseline": 0.1665840188769446
+    },
+    {
+      "seed": 37,
+      "evaluation_seed": 200037,
+      "mean_reward_dqn": 30.088479915308195,
+      "mean_reward_baseline": 24.542250802189027,
+      "mean_unemployment_dqn": 0.12280455712870554,
+      "mean_unemployment_baseline": 0.18173927540789095
+    },
+    {
+      "seed": 71,
+      "evaluation_seed": 200071,
+      "mean_reward_dqn": 31.25279074439115,
+      "mean_reward_baseline": 24.98383373442612,
+      "mean_unemployment_dqn": 0.07781739665057384,
+      "mean_unemployment_baseline": 0.1706227342727384
+    },
+    {
+      "seed": 109,
+      "evaluation_seed": 200109,
+      "mean_reward_dqn": 28.13923844769489,
+      "mean_reward_baseline": 24.755691017361865,
+      "mean_unemployment_dqn": 0.17401407191003634,
+      "mean_unemployment_baseline": 0.17601699620844224
+    },
+    {
+      "seed": 151,
+      "evaluation_seed": 200151,
+      "mean_reward_dqn": 30.46997450148134,
+      "mean_reward_baseline": 24.837481031424534,
+      "mean_unemployment_dqn": 0.0999302271370761,
+      "mean_unemployment_baseline": 0.17335691893642124
+    }
+  ]
+}
