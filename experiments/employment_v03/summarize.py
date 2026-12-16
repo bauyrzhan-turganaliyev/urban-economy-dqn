@@ -1,4 +1,4 @@
-"""Generate paired-seed contrasts, cell summaries and a compact replication figure."""
+"""Generate paired-seed contrasts, cell summaries for the replication figure."""
 import csv
 import numpy as np
 from experiment import ALGS, HERE, METRICS, OPTIONS, RULES
