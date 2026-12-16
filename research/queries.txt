@@ -1,0 +1,67 @@
+site:nber.org performance standards short run job training Heckman Heinrich Smith
+"An empirical investigation of gaming responses" Courty Marschke DOI job training results
+site:academic.oup.com "What Works?" Card kluve 2018 abstract time longer
+site:nber.org What works meta analysis Card Kluve Weber active labor market time
+site:aeaweb.org temporary help jobs improve Autor Houseman direct hire
+site:emerald.com "temporary jobs" Filomena Picchio 10.1108 2022 dead ends 78
+temporary contracts stepping stones meta-analysis Filomena Picchio DOI 2022
+site:iza.org meta analysis temporary jobs 32% dead end Filomena Picchio
+site:academic.oup.com Crepon displacement labor market clustered randomized experiment France DOI
+"Do Labor Market Policies Have Displacement Effects" France gains were at expense France employment experiment job placement abstract authors
+site:aeaweb.org wage subsidy retention end employment subsidy Sri Lanka de Mel hiring workers
+Miriam Bruhn "Can Wage Subsidies Boost Employment" journal DOI Mexico remission employment more quickly 2020
+site:academic.oup.com "rdac069" Giulia Giupponi Landais subsidy
+"Subsidizing Labour Hoarding in Recessions" Giupponi Landais DOI 1963 abstract marginal
+"Long-term effects of hiring subsidies" 105137 site:sciencedirect.com 10.1016
+"Long-Term Effects of Hiring Subsidies" site:iza.org low educated permanent effects authors
+fixed term contracts conversion Italy subsidies Sestito Viviano 2018 hiring incentives doi
+"Ardito" "Zanatta" the effect end hiring incentive Veneto spikes jobs duration findings 36 months site:docs.iza.org
+subsidies hiring retention when subsidies expire job duration employment temporary permanent contracts Spain Italy 2025 2026 empirical evidence
+site:docs.iza.org Italy incentives employment separation hiring subsidies expiration Ardito duration 36 months open-ended survival effect 2015
+site:arxiv.org "The temporary impact of permanent hiring incentives" Italy
+2026 job training policy learning dynamic treatment regimes job seekers machine learning reinforcement learning targeting unemployment arxiv welfare employment
+site:arxiv.org "Dynamically optimal treatment allocation" RL Adusumilli policy budget
+"Deep Reinforcement Learning in Labor Market Simulations" authors DOI 2025
+site:dblp.org "Deep Reinforcement Learning in Labor Market Simulations" 2025
+site:pubmed.ncbi.nlm.nih.gov Zheng "The AI Economist" author
+"TaxAI" "A Dynamic Economic Simulator" ICLR NeurIPS 2024 official paper proceedings ACM
+site:arxiv.org TaxAI dynamic economic simulator benchmark authors
+"EconGym" economic AI testbed government households labor policy unemployment site:arxiv.org
+labor market "reinforcement learning" employment subsidy policy government agent-based macroeconomic unemployment 2026 wage subsidy MARL
+site:arxiv.org hidden performance safety gridworlds specification Leike
+site:papers.neurips.cc "Defining and Characterizing Reward Hacking" abstract Skalse
+site:arxiv.org "The Effects of Reward Misspecification" Pan Bhatia Steinhardt
+site:openreview.net "The Effects of Reward Misspecification" Pan ICLR
+site:proceedings.mlr.press OR site:iclr.cc OR site:neurips.cc Laidlaw  "Correlated Proxies" reward hacking 2024 correlated
+"Robust Optimization for Mitigating Reward Hacking" ICLR 2026 site:iclr.cc
+site:arxiv.org "Debugging Tools for Reward Misalignment" authors
+site:link.springer.com q-learning Watkins Dayan 1992 10.1007
+site:nature.com "Human-level" "Demis" "Daan" "Kumaran" Mnih Human level names additional
+site:pubmed.ncbi.nlm.nih.gov "Human-level control through deep reinforcement learning" Mnih 2015
+"deep reinforcement learning with double q-learning" "10.1609" 2016 10295 doi
+site:ojs.aaai.org "Deep Reinforcement Learning with Double Q-Learning" doi van Hasselt
+site:arxiv.org "Proximal Policy Optimization Algorithms" authors
+site:arxiv.org "High-Dimensional Continuous Control Using Generalized Advantage Estimation" authors
+"Time Limits in Reinforcement Learning" site:proceedings.mlr.press
+"Proximal policy optimization" "implementation matters" Engstrom code-level optimizations site:arxiv.org
+"Deep Reinforcement Learning that Matters" "10.1609" Henderson 11694 DOI
+site:ojs.aaai.org deep reinforcement learning that matters henderson
+site:arxiv.org "How Many Random Seeds" deep reinforcement learning colas
+site:papers.neurips.cc deep reinforcement learning statistical precipice agarwal stratified bootstrap
+site:jmlr.org empirical design reinforcement learning Patterson White
+"Some Guidelines and Guarantees for Common Random Numbers" Glasserman Yao doi
+site:pubmed.ncbi.nlm.nih.gov principal stratification causal inference Frangakis Rubin 2002 DOI
+"How Conditioning on Posttreatment Variables Can Ruin Your Experiment" DOI Montgomery Nyhan Torres
+site:arxiv.org "subsidy" "reinforcement learning" employment subsidy expiry unemployment policy job retention 2026 synthetic labor
+site:arxiv.org "reward hacking" "economics" Goodhart welfare proxy choice government employment simulator employment metrics public policy optimization unemployment 2026
+site:arxiv.org reinforcement learning "job retention" "job" policy public employment employment service matching subsidy
+"unemployment" "reinforcement learning" job training policy optimization jobseekers public employment services labour 2026 dynamic allocation
+"reward hacking" "labor market" reinforcement learning employment subsidy AI macroeconomic training policy economic simulation fiscal 2026
+"subsidy" "expiration" wage subsidy "separations" hiring Spain Portugal retention 2026 after:2025-07-01
+"The impact of" subsidized jobs hiring incentive expiration duration layoffs Spain Italy Belgium 2026 "employment security" subsidized jobs labor market outcomes wage subsidy eligibility hazard study
+site:academic.oup.com labour wage subsidy expiration hazard job security Italy 2026 tax relief employment subsidy renewal "separation" worker security
+"Temporal" "employment" mismatch job placement reward job matching long-term reinforcement learning unemployment matching platform job retention reinforcement learning labor market placement 2026
+
+Full-text literature search
+wage subsidies employment labor market government reinforcement learning job retention subsidy expiration
+reward misspecification reward hacking employment labor market policy reinforcement learning

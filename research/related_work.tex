@@ -1,0 +1,60 @@
+% Reusable manuscript section. Requires natbib. The standalone wrapper sets page breaks.
+\providecommand{\reviewbreak}{}
+\section{Related work}
+
+\subsection{Which outcome does an employment target reward?}
+
+A placement today, an uninterrupted spell and a permanent contract answer different questions. In a review of US job training performance standards, \citet{heckman} found that the short-run indicators used to monitor providers could be weakly or even inversely related to longer-run impact. \citet{courty} documented a specific mechanism through which strategic reporting damaged organizational performance. A planner in our simulator cannot change a report. It can change the mix of jobs underlying an accurately measured employment rate. This difference determines what evidence would justify a claim of gaming.
+
+The time horizon matters even without strategic behavior. A meta-analysis covering over 200 active labor market program evaluations found more favorable average results at longer horizons, especially for programs emphasizing human capital \citep{card}. In Detroit, temporary-help and direct-hire placements led to different subsequent outcomes \citep{autor}. Evidence across contexts is less uniform. In a systematic review of 78 findings, 25 supported a stepping-stone interpretation of temporary work, 35 supported a dead end, and 18 were mixed \citep{filomena}. These are counts of research findings. They provide no estimate of an individual contract's conversion probability.
+
+The population being evaluated matters too. A French placement experiment found evidence of displacement among eligible job seekers \citep{crepon}. A Belgian hiring subsidy increased private-sector job finding, yet gains in private employment for high school graduates coincided with substitution away from other work \citep{albanese}. A recent study of Flemish counseling shows how responsiveness can vary with the changing composition of workers remaining unemployed \citep{ernst}. Our aggregate model omits sector switching, individual treatment selection and competition for specific vacancies. We therefore track both the original employed population and the entire labor force.
+
+\subsection{What changes when support ends?}
+
+In a randomized experiment in Sri Lankan microenterprises, employment rose during wage support without a lasting average employment gain \citep{demel}. In Mexico, eligible industries recovered employment more rapidly after a crisis program \citep{bruhn}. In Italy, short-time work supported headcount while reducing hours \citep{giupponi}. Outcomes measured at the firm, industry and worker levels need not move together. A change in the employment stock cannot reveal how many original workers retained their jobs.
+
+\reviewbreak
+\subsection{Italian evidence on conversion and expiry}
+
+Three Italian studies identify distinct events that a simulation can easily conflate. \citet{sestito} studied the concurrent changes to hiring incentives and dismissal rules in Veneto. The option of receiving an incentive upon conversion also affected incentives to hire temporary workers. For a different eligibility change in Tuscany, \citet{cantarella} found an immediate rise in conversions and no longer-run increase in permanent hiring. A policy can bring an event forward without increasing its cumulative incidence.
+
+The closest precedent for the timing of our intervention is \citet{ardito}. In their regional data, excess separations from subsidized open-ended jobs peaked in the month the incentive expired. Their distinction between job security and subsequent employment security motivates our separate outcomes. Their setting also limits the analogy. We study temporary contracts, allow uninterrupted conversion and represent workers as divisible mass. Our intervention introduces a renewal option for contracts at risk. The Italian estimates cannot supply a hazard for this option or a calendar interpretation of a simulation step.
+
+\subsection{Who makes the decision?}
+
+Dynamic treatment allocation can combine trial evidence with budget and capacity constraints to guide individual training decisions \citep{adusumilli}. A different line of work lets firms learn profit-seeking behavior within simulated labor markets \citep{chen}. In the AI Economist, a planner and economic agents adapt to one another \citep{zheng}. TaxAI models government and household decisions \citep{taxai}, while EconGym supports multiple institutional roles across economic tasks \citep{econgym}. Recent work also combines reinforcement learning with the FRB/US macroeconomic model to evaluate fiscal decisions \citep{dang}.
+
+Our planner selects among four intervention requests. Budget constraints determine which requests are fulfilled. Firms and workers have no learned responses, and the planner cannot alter contract rules. This smaller model makes it possible to compute incumbent survival exactly. It excludes equilibrium wage responses, strategic changes in vacancy creation and many forms of displacement. The relevant comparison is between policy objectives under explicit transition assumptions. Forecasts for an actual labor market require additional data and a different validation strategy.
+
+\reviewbreak
+\subsection{When does disagreement imply reward misspecification?}
+
+AI Safety Gridworlds separates the reward supplied to an agent from a hidden evaluation function \citep{leike}. Formal work on reward gaming asks whether improving one reward can reverse the ordering induced by another on a given policy set \citep{skalse}. Experimental work studies when greater optimization produces worse intended outcomes \citep{pan}. These questions require an explicit account of whose preferences define the intended objective.
+
+\citet{laidlaw} consider breakdowns in the relation between proxy and reference rewards as optimization moves the agent away from a reference distribution. \citet{liu} consider robust policies under uncertainty about correlated rewards. \citet{hatgis} use comparisons that expose disagreements between the specified reward and a designer's likely preference. Our assessment borrows the idea of inspecting policy pairs. We do not fit a reward uncertainty set or elicit human preferences.
+
+A worker may prefer a temporary job to unemployment. Counting only permanent jobs also ignores uninterrupted work that has yet to convert. Neither reward is a validated welfare measure. A reversal between headcount and continuity can document a trade-off. A stronger claim about optimization exploiting a proxy would need a defensible reference objective, comparisons along an optimization path and a check that a simpler feasible policy cannot improve both outcomes.
+
+\subsection{A diagnostic from the first two pilots}
+
+In v0.1, the two learned policies had nearly identical unemployment after subsidies ended. Version 0.2 added separate job stocks. Let $f$ be the share of temporary jobs among workers employed at the intervention, $s$ the common one-step survival probability, $e$ the conditional expiry probability and $c$ the conversion probability at expiry. With no renewals and no re-entry into the tracked cohort, uninterrupted employment after $k$ steps is
+\[
+ R_k=s^k\left[1-f(1-c)\{1-(1-e)^k\}\right].
+\]
+The term in braces is the probability of at least one expiry conditional on surviving ordinary separation. A conversion preserves employment. Access to new-hire subsidies never enters this expression. The v0.2 cross-policy retention gap reflects how policies change $f$ within each regime. Cutting new hiring alone has exactly zero effect on incumbent continuity for any fixed starting cohort.
+
+\reviewbreak
+\subsection{Algorithmic and statistical safeguards}
+
+Tabular Q-learning provides a transparent starting point \citep{watkins}. Finite training with discretized state and a constant learning rate does not establish convergence. Our neural value learner adapts experience replay and a target network from DQN \citep{mnih}. Double Q-learning offers a separate diagnostic for value overestimation \citep{double}. The policy-gradient comparison uses a clipped PPO objective \citep{ppo} and generalized advantage estimation \citep{gae}. Implementation details can materially change policy-gradient performance \citep{engstrom}. The three training budgets differ, so the cleanest comparisons hold the learning procedure fixed.
+
+Time limits introduce a further ambiguity \citep{pardo}. Version 0.2 trained for 120 steps with terminal targets and no time-to-go input. The policies then acted beyond that boundary. We treat this as a test of frozen policies under a changed deployment horizon. A follow-up training study should compare a genuine finite horizon with time included in state against continuing-task bootstrapping.
+
+Seed variability, statistical power and uncertainty in aggregate performance matter in small RL experiments \citep{henderson,colas,agarwal,patterson}. We preserve training pairs, keep evaluation paths distinct from independent training runs and compare against fixed rules. Common random numbers align demand histories across branches \citep{glasserman}. Confidence intervals over seed pairs condition on the chosen regimes and demand sample. They do not measure structural uncertainty.
+
+\subsection{A narrower question for the next experiment}
+
+Selecting people who are employed after a policy has acted changes the population under comparison \citep{montgomery}. A cohort defined under one realized policy is also different from a principal stratum defined by employment under both policies \citep{frangakis}. Each policy therefore supplies its own starting cohort. We copy that cohort before varying the renewal option within policy. Differences between those within-policy gains describe exposure across policy-induced populations.
+
+The studies reviewed here motivate a specific test. For a fixed policy and starting cohort, how much continuity can an explicit, budget-limited renewal option preserve, and how does that gain vary across training rewards when access to new hires is varied independently? The contribution under consideration is a decomposable simulation test with an exact zero-effect control. The search does not establish priority, and the simulated effect cannot identify a causal parameter for a real subsidy program.

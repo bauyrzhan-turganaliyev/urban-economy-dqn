@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{accent}{HTML}{006862}
+\hypersetup{colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={What survives a hiring subsidy? Literature review and research design}}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent} URBAN ECONOMY \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily 16 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily Targeted review \quad / \quad Synthetic employment study \quad / \quad Working draft}
+\fancyfoot[R]{\sffamily\thepage}
+\newcommand{\reviewbreak}{\clearpage}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi: #1}}
+\urlstyle{same}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.2ex}{.4ex}{\large\sffamily\bfseries\color{accent}}}
+\makeatother
+\begin{document}
+linespread{1.13}\selectfont
+\color{ink}
+{\fontsize{24}{27}\selectfont\sffamily\bfseries What survives a hiring subsidy?\par}
+{\sffamily Employment targets, contract conversion and uninterrupted work}
+\input{related_work}
+\clearpage
+\linespread{1.00}\small\interlinepenalty=10000
+\setlength{\bibsep}{6pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
