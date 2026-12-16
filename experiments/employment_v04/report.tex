@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr,graphicx,booktabs,hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{teal}{HTML}{006A61}
+\hypersetup{colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={Employment targets across four synthetic labor markets}}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}URBAN ECONOMY \quad / \quad RESEARCH NOTE 04}
+\fancyhead[R]{\small\sffamily 16 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily Synthetic transfer experiment \quad / \quad AI-assisted working draft}
+\fancyfoot[R]{\sffamily\thepage}
+\newcommand{\topic}[1]{\par{\sffamily\bfseries\color{teal}\large #1\par}\vspace{-4pt}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}}
+\newcommand{\codebase}{https://github.com/bauyrzhan-turganaliyev/urban-economy-dqn/blob/research/employment-v04/experiments/employment_v04}
+\begin{document}
+\color{ink}\linespread{1.07}\selectfont
+\titleline{Employment targets across four markets}
+\textsf{A transfer test with partial calibration to 2024 labor statistics}
+
+Does an agent trained to count all jobs raise employment at the expense of continuous work when it encounters a different labor market? We trained the agent in three simulated economies and tested it in a fourth, rotating the excluded country. Each economy matches two national statistics in a stationary benchmark.
+
+\topic{The primary comparison was inconclusive}
+Rewarding all jobs increased simulated employment by 0.024 percentage points on average, with a paired 95\% interval of $[-0.017,0.066]$. It reduced 12-month continuity by 0.007 points, with an interval of $[-0.015,0.002]$. Both intervals include zero. Our \href{https://github.com/bauyrzhan-turganaliyev/urban-economy-dqn/commit/f79e1c9cca4fcc95e4284c997b3cd84a623d5624}{pre-run plan} required both intervals to exclude zero in the proposed directions.
+
+\includegraphics[width=\linewidth]{transfer.png}
+
+\topic{What the comparison measures}
+Employment is the average percentage of the labor force employed over 36 simulated months. Continuity is the percentage of people employed at month 36 who remain continuously employed for 12 more months. Conversion counts as continuous work. A return after separation does not. Each policy creates its own cohort.
+
+The US scenario had a positive employment contrast in isolation. Its continuity interval crossed zero. Country results are descriptive, with no adjustment for multiple comparisons. The four countries are fixed scenarios and the intervals measure variation across training runs.
+
+\textbf{External check.} The model substantially overstates movement from unemployment into work in all three European comparisons. It is unsuitable for national policy forecasts.
+
+\clearpage
+\titleline{Two matched stocks, many possible flows}
+
+The two input percentages use different denominators. Unemployment is a share of the labor force. Long-term unemployment is the share of unemployed people who have searched for at least 12 months. Both figures are for 2024, the latest complete year for all four markets in the selected OECD release.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Observed inputs (\%)}&\multicolumn{2}{c}{Implied monthly rates (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Market & Unemployed & Long-term & Exit from U & Job loss\\
+\midrule
+Italy & 6.5 & 50.3 & 5.57 & 0.39\\
+Germany & 3.4 & 27.2 & 10.28 & 0.36\\
+France & 7.5 & 23.0 & 11.53 & 0.93\\
+United States & 4.0 & 12.2 & 16.08 & 0.67\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\topic{How the model maps statistics to transitions}
+Let $u$ be unemployment, $L$ the long-term share and $E=1-u$. We assume a stationary closed labor force, homogeneous monthly unemployment exits and no inactivity. A geometric spell distribution implies $j=1-L^{1/12}$. All exits in this model lead to a job. Monthly hires $H=u j$ balance separations. The implied job-loss rate is $H/E$. These are assumptions about a synthetic market. The surveys do not directly measure the two monthly rates.
+
+Let $f$ denote the temporary share of work, fixed at 11\% in the main experiment. We vary the expiry flow relative to hires, $z\in\{0,0.25,0.5,0.75\}$, and conditional conversion, $c\in\{0,0.5,1\}$. Three quantities close the accounting system:
+\[
+ x=\frac{zH}{fE},\qquad d=\frac{H}{E}[1-z(1-c)],\qquad m=f[1-z(1-c)]+z.
+\]
+Temporary expiry $x$ and ordinary loss $d$ are competing events. The temporary share of baseline hires is $m$. The three-state kernel leaves $(u,E(1-f),Ef)$ unchanged at neutral demand without programs. All 12 regimes match the same stocks but imply different spell histories. The three zero-expiry cells coincide and retain their planned weight.
+
+\topic{What the data do not determine}
+The surveys do not identify the conversion rule, productivity of training, price of subsidies or behavioral policy responses. The primary temporary share is an EU-wide design anchor. Proxy tests use approximate European chart readings and a differently defined US contingent-work figure from July 2023. No worker microdata enter training.
+
+\clearpage
+\titleline{A check against actual job transitions}
+
+For each neutral baseline kernel $M$, start in unemployment and sum the two employed entries in the first row of $M^{12}$. This includes re-employment. It measures status at follow-up, unlike continuous employment of an incumbent cohort.
+
+\includegraphics[width=\linewidth]{flows.png}
+
+\topic{Why the population definition matters}
+Eurostat follows people into three possible states, including inactivity. Around 17\% of initially unemployed people in Italy were employed at follow-up, and roughly 49\% were outside the labor force. Among those still active, the employed share is approximately $17/(100-49)=33\%$. The model's lowest estimate is about 45\%.
+
+The same denominator adjustment moves Germany from roughly 45\% to 61\%, and France from 41\% to 53\%. Each remains below the corresponding simulated range. Varying both chart readings by two percentage points in the direction most favorable to the model leaves gaps of at least 5.9, 1.1 and 5.5 points in Italy, Germany and France, respectively. These are rounding stress tests, not survey confidence intervals.
+
+\topic{Interpretation}
+The denominator adjustment was added after inspecting the mismatch. It cannot identify what inactive workers would have done if they had remained active. Survey ages, nonstationarity, selection and heterogeneous job-finding probabilities may all matter. The US has no comparable cell in this Eurostat comparison.
+
+A more credible follow-up should model participation explicitly and distinguish short and long unemployment spells. The 2024--25 flows are now known. A future validation should reserve a different year or geography before fitting additional parameters.
+
+\clearpage
+\titleline{Policies, controls and reproducibility}
+
+Each of four folds uses 24 paired training seeds and two objectives, yielding 192 fresh Q tables. Each table receives 2,400 episodes of 36 months. We average 64 shared demand histories per regime and take equal weights across 12 regimes and four markets. Paired bootstrap draws resample seed pairs within each fold 10,000 times. All results are conditional on the observed inputs, simulated dynamics and evaluation paths.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Employment (\%) & Continuity (\%) & Spending\\
+\midrule
+All jobs &95.312&93.392&1.047\\
+Permanent only &95.288&93.398&0.961\\
+No intervention &94.615&93.397&0.000\\
+Always request subsidy &95.348&93.248&1.260\\
+Always request training &95.302&93.538&0.864\\
+Always request both &95.804&93.436&1.877\\
+Random requests &95.379&93.411&1.064\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Spending is cumulative, in normalized model units. Requesting both measures delivered higher mean employment and continuity than either learned policy while spending more. Random requests also matched or exceeded both learned means on these outcomes. This weakens any claim of effective optimization. Halving intervention strength reversed the small mean employment contrast. With interventions disabled, the two rewards yielded identical employment and continuity.
+
+\topic{Sources and scope}
+\small
+\href{https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/11/unemployment-rates-oecd-11-2026.pdf}{OECD, November 2026, Table 1} and \href{https://www.destatis.de/EN/Themes/Countries-Regions/International-Statistics/Data-Topic/Tables/BasicData_LongTermUnemployment.html}{Destatis / ILOSTAT, 2024 rows} supply the common inputs. National cross-checks use \href{https://www.istat.it/comunicato-stampa/il-mercato-del-lavoro-iv-trimestre-2024/}{Istat} and \href{https://www.bls.gov/cps/data/aa2024/cpsaat30.htm}{BLS}. See \href{https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/116057.pdf}{Eurostat Figure 5} and \href{https://www.bls.gov/news.release/conemp.t01.htm}{BLS Table 1} for contract proxies. \href{https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/44746.pdf}{Eurostat Figure 2} supplies approximate transition readings for ages 15--74.
+
+The stock-flow question draws on \href{https://doi.org/10.3386/w13421}{Shimer (2007)}. \href{https://doi.org/10.3386/w22451}{Ahn and Hamilton (2016)} and \href{https://doi.org/10.3386/w30979}{Mueller and Spinnewijn (2023)} motivate caution about homogeneous job-finding rates. The specific inversion and parameter grid are our modeling choices.
+
+\href{\codebase/sources.md}{Source register}\quad
+\href{\codebase/README.md}{Code and replication guide}\quad
+\href{\codebase/paired.csv}{Full paired estimates}\quad
+\href{\codebase/flow_check.csv}{Flow diagnostic}
+\end{document}
