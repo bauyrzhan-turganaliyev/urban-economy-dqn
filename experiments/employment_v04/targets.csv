@@ -1,0 +1,5 @@
+iso,name,u24_pct,lt24_pct,u25_pct,lt25_pct,proxy_pct,proxy_source,flow_to_job_pct_approx
+IT,Italy,6.5,50.3,6.1,50.3,12.0,EU24,17
+DE,Germany,3.4,27.2,3.8,27.9,10.5,EU24,45
+FR,France,7.5,23.0,7.7,23.1,13.0,EU24,41
+US,United States,4.0,12.2,,13.8,4.3,US23,
